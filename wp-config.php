@@ -93,11 +93,23 @@ define( 'WP_DEBUG', false );
 define( 'WP_HOME', getenv('WP_HOME') ?: 'https://vfms-aa2w.onrender.com/blog' );
 define( 'WP_SITEURL', getenv('WP_SITEURL') ?: 'https://vfms-aa2w.onrender.com/blog' );
 
+// Proxy configuration to prevent redirect loops
+if (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https') {
+    $_SERVER['HTTPS'] = 'on';
+}
+if (isset($_SERVER['HTTP_X_FORWARDED_HOST'])) {
+    $_SERVER['HTTP_HOST'] = $_SERVER['HTTP_X_FORWARDED_HOST'];
+}
+
 // Memory limit
 define( 'WP_MEMORY_LIMIT', '256M' );
 
 // File permissions
 define( 'FS_METHOD', 'direct' );
+
+// Additional proxy settings
+define( 'FORCE_SSL_ADMIN', true );
+define( 'WP_HTTP_BLOCK_EXTERNAL', false );
 
 /* That's all, stop editing! Happy publishing. */
 
